@@ -5,7 +5,7 @@ import { Badge } from "./ui/badge";
 function Skills() {
   const skillsData = [
     {
-      category: "Languages",
+      category: "Languages", 
       items: ["JavaScript", "Java", "C++", "C"],
     },
     {
