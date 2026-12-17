@@ -6,22 +6,21 @@
 
 :root {
   font-family: "DM Sans", "Segoe UI", sans-serif;
-  color: #172238;
-  background: #f7f9fc;
+  color: #181c18;
+  background: #fafbf9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
   font-weight: 400;
-  --paper: #f7f9fc;
+  --paper: #fafbf9;
   --white: #ffffff;
-  --ink: #172238;
-  --muted: #647087;
-  --line: #e2e7ef;
-  --blue: #425bd8;
-  --blue-deep: #3149c2;
-  --lime: #a7d948;
+  --ink: #181c18;
+  --muted: #636b63;
+  --line: #e3e7e1;
+  --green: #56744b;
+  --green-dark: #405b37;
   --display-font: "Space Grotesk", "Segoe UI", sans-serif;
 }
 
@@ -54,11 +53,11 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #8294ff;
+  outline: 3px solid #91b680;
   outline-offset: 4px;
 }
 
 ::selection {
-  background: #dce3ff;
+  background: #dce9d5;
   color: var(--ink);
 }

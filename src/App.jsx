@@ -5,58 +5,118 @@ import {
   Download,
   Github,
   Linkedin,
+  Mail,
   Menu,
   X,
 } from "lucide-react";
 import "./App.css";
 import Profile from "@/assets/Profile4.png";
-import getConnect from "@/assets/getConnect.png";
-import instagramPreview from "@/assets/Insta_clone_short.mp4";
-import resume from "@/assets/Resume.pdf";
+import resume from "../resume_vasu.pdf";
 
 const navigation = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Background", href: "#background" },
   { label: "Contact", href: "#contact" },
+];
+
+const experience = [
+  {
+    role: "Backend Developer",
+    organization: "Medkart",
+    location: "Ahmedabad, India",
+    period: "Aug 2026 — Present",
+    details: [
+      "Building UI-CMS, a Next.js platform that renders application frontends from JSON, with configurable actions, conditions, and ISR/CSR events.",
+      "Contributing to Laravel projects including Admin POS, Store POS, and WMS.",
+      "Implemented product search with Meilisearch and improved API performance with Redis caching.",
+    ],
+    tools: ["Next.js", "Laravel", "Meilisearch", "Redis"],
+  },
+  {
+    role: "Backend Developer Intern",
+    organization: "CHARUSAT University",
+    location: "Remote",
+    period: "Apr 2026 — Jul 2026",
+    details: [
+      "Built a centralized academic project-management system for 1,000–1,200 students and 100+ faculty members.",
+      "Automated project allocation and mentor assignment, replacing paper-based workflows.",
+      "Generated student IDs by department, semester, and degree; added smart search to group complete student teams.",
+    ],
+    tools: ["Node.js", "Express.js", "PostgreSQL"],
+  },
 ];
 
 const projects = [
   {
-    name: "Get Connect",
-    kind: "Social platform",
+    name: "CodePie",
+    type: "Competitive programming platform",
     description:
-      "A social platform for finding people through shared interests, with real-time chat, friend connections, and AI-powered conversations.",
-    image: getConnect,
-    imageAlt: "Get Connect social networking app preview",
-    technologies: ["React", "Express.js", "ShadCN", "MongoDB"],
-    source: "https://github.com/vasu-CE/GetConnect",
-    live: "https://getconnect.onrender.com/",
+      "A contest platform for solo and team play, automated scoring, and real-time leaderboards. Used by CHARUSAT for practical exams and contests.",
+    highlights: [
+      "Stress-tested for 1,000+ concurrent submissions",
+      "Supported a 300+ participant Charusat Tech Fest event",
+      "Added contest and problem admin tools; scheduled leaderboards to reduce database load",
+    ],
+    stack: ["PostgreSQL", "Express.js", "React", "Node.js", "Judge0", "Docker"],
+    url: "https://github.com/codepie-app",
   },
   {
-    name: "Instagram Clone",
-    kind: "Full-stack application",
+    name: "ZapLink",
+    type: "Secure file sharing",
     description:
-      "A full-stack social app for sharing photos, following people, and chatting in real time.",
-    video: instagramPreview,
-    technologies: ["React", "Express.js", "MongoDB", "Socket.io"],
-    source: "https://github.com/vasu-CE/instagram",
+      "A file-sharing service for multiple media formats, built around controlled and easy-to-use access.",
+    highlights: [
+      "QR access with configurable expiry, passwords, and download limits",
+      "Encrypted storage and Cloudinary-backed delivery",
+      "Real-time previews and drag-and-drop uploads",
+    ],
+    stack: ["Node.js", "Express.js", "React", "PostgreSQL", "Cloudinary"],
+    url: "https://github.com/vasu-CE/ZapLink_backend",
+  },
+  {
+    name: "StoryTeller",
+    type: "AI repository insights",
+    description:
+      "Turns repository history into engineering narratives, milestones, and contributor insights.",
+    highlights: [
+      "Analyzes 500+ commits per repository",
+      "Context-aware chatbot with session persistence",
+      "Sync-aware caching and Ollama fallback for reliable inference",
+    ],
+    stack: ["React", "Node.js", "PostgreSQL", "Prisma", "Groq", "Docker"],
+    url: "https://github.com/vasu-CE/StoryTeller_backend",
   },
 ];
 
 const skillGroups = [
   {
     label: "Languages",
-    skills: ["JavaScript", "Java", "C++", "C"],
+    skills: ["C", "C++", "JavaScript", "TypeScript", "PHP", "SQL"],
   },
   {
-    label: "Frameworks",
-    skills: ["React", "Node.js", "Express.js", "Vite"],
+    label: "Backend",
+    skills: ["Node.js", "Express.js", "REST APIs", "Prisma", "Socket.IO"],
+  },
+  {
+    label: "Frontend",
+    skills: ["React.js", "Next.js", "Tailwind CSS", "HTML"],
+  },
+  {
+    label: "Databases",
+    skills: ["PostgreSQL", "MongoDB", "MySQL"],
   },
   {
     label: "Tools",
-    skills: ["MongoDB", "Tailwind CSS", "Shadcn", "GSAP"],
+    skills: ["Git", "GitHub", "Docker", "Postman", "Cloudinary"],
   },
+];
+
+const recognitions = [
+  "1st runner-up, OdooX Amalthea — IIT Gandhinagar",
+  "Sprintathon winner — open-source contribution",
+  "Top 7 finalist, OdooX NMIT Bangalore Hackathon",
+  "1st runner-up, Hacktoberfest — open-source contribution",
 ];
 
 function Header() {
@@ -71,8 +131,7 @@ function Header() {
           onClick={() => setMenuOpen(false)}
           aria-label="Vasu Kamani, home"
         >
-          <span className="wordmark-symbol" aria-hidden="true">v.</span>
-          <span>Vasu Kamani</span>
+          Vasu Kamani<span aria-hidden="true">.</span>
         </a>
 
         <button
@@ -100,9 +159,30 @@ function Header() {
               {item.label}
             </a>
           ))}
+          <a
+            className="nav-resume"
+            href={resume}
+            download="Vasu-Kamani-Resume.pdf"
+            onClick={() => setMenuOpen(false)}
+          >
+            Resume
+            <Download size={15} aria-hidden="true" />
+          </a>
         </nav>
       </div>
     </header>
+  );
+}
+
+function renderSectionHeading(eyebrow, title, note) {
+  return (
+    <div className="section-heading">
+      <div>
+        <p className="section-kicker">{eyebrow}</p>
+        <h2>{title}</h2>
+      </div>
+      {note && <p className="section-note">{note}</p>}
+    </div>
   );
 }
 
@@ -113,194 +193,210 @@ function App() {
       <main>
         <section className="hero page-width" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="hero-intro">Computer engineering student · CSPIT</p>
-            <h1 id="hero-title">I build useful things for the web.</h1>
+            <p className="hero-intro">Backend developer · Ahmedabad, India</p>
+            <h1 id="hero-title">Software that holds up beyond the demo.</h1>
             <p className="hero-description">
-              I’m Vasu, a full-stack developer interested in thoughtful
-              interfaces and the systems behind them.
+              I’m Vasu Kamani. At Medkart, I build product systems and
+              configurable platforms. Before that, I helped replace paper
+              workflows with tools used across a university.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">
-                Explore my work
+              <a className="button button-primary" href="#projects">
+                See what I’ve built
                 <ArrowDown size={17} aria-hidden="true" />
               </a>
-              <a className="button button-secondary" href={resume} download>
+              <a
+                className="button button-secondary"
+                href={resume}
+                download="Vasu-Kamani-Resume.pdf"
+              >
                 <Download size={17} aria-hidden="true" />
                 Download resume
               </a>
             </div>
           </div>
-
-          <div className="portrait-wrap">
-            <div className="portrait-accent" aria-hidden="true" />
-            <img
-              className="portrait"
-              src={Profile}
-              alt="Vasu Kamani"
-            />
-            <p className="portrait-caption">
-              <span aria-hidden="true" />
-              Building, learning, improving.
-            </p>
-          </div>
+          <p className="hero-aside">
+            Currently building UI-CMS at <strong>Medkart</strong>
+          </p>
         </section>
 
-        <section className="content-section page-width" id="work">
-          <div className="section-heading">
-            <div>
-              <p className="section-kicker">Selected work</p>
-              <h2>Projects</h2>
-            </div>
-            <p className="section-note">
-              A couple of things I’ve built and learned from.
-            </p>
-          </div>
-          <div className="project-list">
-            {projects.map((project) => (
-              <article className="project-row" key={project.name}>
-                <div className="project-preview">
-                  {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <video
-                      src={project.video}
-                      aria-label={`${project.name} preview`}
-                      controls
-                      muted
-                      playsInline
-                      preload="none"
-                    />
-                  )}
+        <section className="content-section page-width" id="experience">
+          {renderSectionHeading("Where I’ve made a difference", "Experience")}
+          <div className="experience-list">
+            {experience.map((job) => (
+              <article className="experience-row" key={job.organization}>
+                <div className="experience-meta">
+                  <p className="experience-period">{job.period}</p>
+                  <p>{job.location}</p>
                 </div>
-
-                <div className="project-copy">
-                  <p className="project-kind">{project.kind}</p>
-                  <h3>{project.name}</h3>
-                  <p className="project-description">{project.description}</p>
-                  <ul className="technology-list" aria-label="Technologies used">
-                    {project.technologies.map((technology) => (
-                      <li key={technology}>{technology}</li>
+                <div className="experience-detail">
+                  <h3>{job.role}</h3>
+                  <p className="experience-company">{job.organization}</p>
+                  <ul className="detail-list">
+                    {job.details.map((detail) => (
+                      <li key={detail}>{detail}</li>
                     ))}
                   </ul>
-                  <div className="project-links">
-                    <a href={project.source} target="_blank" rel="noreferrer">
-                      <Github size={17} aria-hidden="true" />
-                      Source code
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                    {project.live && (
-                      <a href={project.live} target="_blank" rel="noreferrer">
-                        Visit project
-                        <ArrowUpRight size={15} aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
+                  <ul className="technology-list" aria-label="Tools used">
+                    {job.tools.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="content-section page-width about-section" id="about">
-          <div className="section-heading">
-            <div>
-              <p className="section-kicker">A little about me</p>
-              <h2>Curious by nature.</h2>
-            </div>
-          </div>
-          <div className="about-content">
-            <p className="about-copy">
-              I’m studying computer engineering at CSPIT and enjoy turning
-              ideas into useful web applications. I’m especially drawn to
-              full-stack work, from shaping an interface to making the systems
-              behind it reliable.
-            </p>
-            <div className="skill-groups">
-              {skillGroups.map((group) => (
-                <div className="skill-group" key={group.label}>
-                  <h3>{group.label}</h3>
-                  <ul className="technology-list">
-                    {group.skills.map((skill) => (
-                      <li key={skill}>{skill}</li>
+        <section className="content-section page-width" id="projects">
+          {renderSectionHeading(
+            "Built and put to use",
+            "Selected projects",
+            "Products shaped around real people, real workflows, and real constraints.",
+          )}
+          <div className="project-list">
+            {projects.map((project) => (
+              <article className="project-row" key={project.name}>
+                <div className="project-title">
+                  <p className="project-kind">{project.type}</p>
+                  <h3>{project.name}</h3>
+                  <a
+                    className="text-link"
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View on GitHub
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+                <div className="project-copy">
+                  <p className="project-description">{project.description}</p>
+                  <ul className="detail-list project-highlights">
+                    {project.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                  <ul className="technology-list" aria-label="Technologies used">
+                    {project.stack.map((technology) => (
+                      <li key={technology}>{technology}</li>
                     ))}
                   </ul>
                 </div>
-              ))}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="content-section page-width background-section"
+          id="background"
+        >
+          {renderSectionHeading("The foundations", "Background")}
+
+          <div className="background-grid">
+            <div className="skills-block">
+              <h3 className="subsection-title">Technical skills</h3>
+              <div className="skill-groups">
+                {skillGroups.map((group) => (
+                  <div className="skill-group" key={group.label}>
+                    <h4>{group.label}</h4>
+                    <ul className="technology-list">
+                      {group.skills.map((skill) => (
+                        <li key={skill}>{skill}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="education-block">
+              <h3 className="subsection-title">Education</h3>
+              <article className="education-entry">
+                <p className="education-date">2023 — 2027 · Anand, Gujarat</p>
+                <h4>Charotar University of Science and Technology</h4>
+                <p>
+                  B.Tech in Computer Engineering
+                  <span className="grade">9.10 CGPA</span>
+                </p>
+                <p className="coursework">
+                  Operating Systems, Data Structures, Analysis of Algorithms,
+                  Machine Learning, Cloud Computing, Networking, and Databases
+                </p>
+              </article>
+
+              <div className="leadership-block">
+                <h3 className="subsection-title">Leadership</h3>
+                <p className="leadership-role">
+                  Event Coordinator · CodePie, Cognizance’x 2026
+                </p>
+                <p>
+                  Organized an inter-college event for 100+ teams and 200–300
+                  participants from 7+ colleges; led 16 volunteers through
+                  end-to-end execution.
+                </p>
+              </div>
+
+              <div className="recognition-block">
+                <h3 className="subsection-title">Recognition</h3>
+                <ul className="recognition-list">
+                  {recognitions.map((recognition) => (
+                    <li key={recognition}>{recognition}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="content-section page-width" id="education">
-          <div className="section-heading">
-            <div>
-              <p className="section-kicker">Where I’ve studied</p>
-              <h2>Education</h2>
-            </div>
-          </div>
-          <div className="education-list">
-            <article className="education-row">
-              <div>
-                <h3>Bachelor of Computer Engineering</h3>
+        <section className="contact-section" id="contact">
+          <div className="contact-inner page-width">
+            <div className="contact-copy">
+              <p className="section-kicker">Have a good problem to solve?</p>
+              <h2>Let’s make something useful.</h2>
+              <p className="contact-note">
+                I’m open to conversations about backend engineering, product
+                work, and building better tools.
+              </p>
+              <a className="button button-contact" href="mailto:vasukamani.ce@gmail.com">
+                <Mail size={17} aria-hidden="true" />
+                Email me
+              </a>
+              <div className="contact-links">
+                <a href="https://vasuk.me" target="_blank" rel="noreferrer">
+                  vasuk.me
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+                <a href="https://github.com/vasu-CE" target="_blank" rel="noreferrer">
+                  <Github size={16} aria-hidden="true" />
+                  GitHub
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
                 <a
-                  href="https://www.charusat.ac.in/"
+                  href="https://www.linkedin.com/in/vasu-kamani-11a07b277/"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Charusat University
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <Linkedin size={16} aria-hidden="true" />
+                  LinkedIn
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </div>
-              <p className="education-result">9.01 CGPA</p>
-              <p className="education-date">2023–2027</p>
-            </article>
-            <article className="education-row">
-              <div>
-                <h3>12th Science</h3>
-                <p>A Success School</p>
-              </div>
-              <p className="education-result">98.02 PR</p>
-              <p className="education-date">2021–2022</p>
-            </article>
+            </div>
+            <div className="contact-portrait">
+              <img src={Profile} alt="Vasu Kamani" loading="lazy" />
+            </div>
           </div>
         </section>
       </main>
-
-      <footer className="site-footer" id="contact">
+      <footer className="site-footer">
         <div className="footer-inner page-width">
-          <div>
-            <p className="section-kicker">Have something in mind?</p>
-            <h2>Let’s connect.</h2>
-            <p className="footer-note">
-              Find me on GitHub or LinkedIn, or take a look at my resume.
-            </p>
-          </div>
-          <div className="footer-links">
-            <a href="https://github.com/vasu-CE" target="_blank" rel="noreferrer">
-              <Github size={18} aria-hidden="true" />
-              GitHub
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/vasu-kamani-11a07b277/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Linkedin size={18} aria-hidden="true" />
-              LinkedIn
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <a href={resume} download>
-              <Download size={18} aria-hidden="true" />
-              Resume
-            </a>
-          </div>
-          <p className="copyright">
-            © {new Date().getFullYear()} Vasu Kamani
-          </p>
+          <a className="wordmark" href="#home">
+            Vasu Kamani<span aria-hidden="true">.</span>
+          </a>
+          <p>Ahmedabad, Gujarat, India</p>
+          <p>© {new Date().getFullYear()} Vasu Kamani</p>
         </div>
       </footer>
     </>
