@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
-  Download,
+  Code2,
   Github,
   Linkedin,
   Mail,
   Menu,
+  Moon,
+  Sun,
   X,
 } from "lucide-react";
 import "./App.css";
@@ -14,8 +16,8 @@ import Profile from "@/assets/Profile4.png";
 import resume from "../resume_vasu.pdf";
 
 const navigation = [
+  { label: "Work", href: "#projects", primary: true },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
   { label: "Background", href: "#background" },
   { label: "Contact", href: "#contact" },
 ];
@@ -119,8 +121,31 @@ const recognitions = [
   "1st runner-up, Hacktoberfest — open-source contribution",
 ];
 
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/vasu-CE",
+    icon: Github,
+  },
+  {
+    label: "LeetCode",
+    href: "https://leetcode.com/u/vasu_kamani/",
+    icon: Code2,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/vasu-kamani-11a07b277/",
+    icon: Linkedin,
+  },
+];
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState("light");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   return (
     <header className="site-header">
@@ -131,44 +156,65 @@ function Header() {
           onClick={() => setMenuOpen(false)}
           aria-label="Vasu Kamani, home"
         >
-          Vasu Kamani<span aria-hidden="true">.</span>
+          <span className="wordmark-dot" aria-hidden="true" />
+          <span>vasu_kamani</span>
         </a>
 
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-controls="primary-navigation"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
-
-        <nav
-          className={`site-nav${menuOpen ? " is-open" : ""}`}
-          id="primary-navigation"
-          aria-label="Main navigation"
-        >
-          {navigation.map((item) => (
+        <div className="header-controls">
+          <nav
+            className={`site-nav${menuOpen ? " is-open" : ""}`}
+            id="primary-navigation"
+            aria-label="Main navigation"
+          >
+            {navigation.map((item) => (
+              <a
+                className={item.primary ? "is-primary-link" : undefined}
+                href={item.href}
+                key={item.href}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.primary && (
+                  <span className="nav-chevron" aria-hidden="true">
+                    ›
+                  </span>
+                )}
+                {item.label}
+              </a>
+            ))}
             <a
-              href={item.href}
-              key={item.href}
+              className="nav-resume"
+              href={resume}
+              target="_blank"
+              rel="noreferrer"
               onClick={() => setMenuOpen(false)}
             >
-              {item.label}
+              resume
+              <ArrowUpRight size={13} aria-hidden="true" />
             </a>
-          ))}
-          <a
-            className="nav-resume"
-            href={resume}
-            download="Vasu-Kamani-Resume.pdf"
-            onClick={() => setMenuOpen(false)}
+          </nav>
+
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            onClick={() =>
+              setTheme((current) => (current === "dark" ? "light" : "dark"))
+            }
           >
-            Resume
-            <Download size={15} aria-hidden="true" />
-          </a>
-        </nav>
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-controls="primary-navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </div>
       </div>
     </header>
   );
@@ -193,7 +239,11 @@ function App() {
       <main>
         <section className="hero page-width" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="hero-intro">Backend developer · Ahmedabad, India</p>
+            <p className="hero-intro">
+              <span className="hero-name">Vasu Kamani</span>
+              <span className="hero-rule" aria-hidden="true" />
+              <span>Backend developer · Ahmedabad, India</span>
+            </p>
             <h1 id="hero-title">Software that holds up beyond the demo.</h1>
             <p className="hero-description">
               I’m Vasu Kamani. At Medkart, I build product systems and
@@ -202,21 +252,37 @@ function App() {
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
-                See what I’ve built
-                <ArrowDown size={17} aria-hidden="true" />
+                Selected work
+                <ArrowDown size={15} aria-hidden="true" />
               </a>
               <a
                 className="button button-secondary"
                 href={resume}
                 download="Vasu-Kamani-Resume.pdf"
               >
-                <Download size={17} aria-hidden="true" />
-                Download resume
+                Resume
+                <ArrowUpRight size={15} aria-hidden="true" />
               </a>
+            </div>
+            <div className="hero-links" aria-label="Coding and social profiles">
+              {socialLinks.map(({ label, href, icon: Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer">
+                  <Icon size={14} aria-hidden="true" />
+                  <span>{label}</span>
+                  <ArrowUpRight
+                    className="hero-link-arrow"
+                    size={12}
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
             </div>
           </div>
           <p className="hero-aside">
-            Currently building UI-CMS at <strong>Medkart</strong>
+            <span className="status-dot" aria-hidden="true" />
+            <span>
+              Currently building UI-CMS at <strong>Medkart</strong>
+            </span>
           </p>
         </section>
 
@@ -267,7 +333,7 @@ function App() {
                     rel="noreferrer"
                   >
                     View on GitHub
-                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 </div>
                 <div className="project-copy">
@@ -360,28 +426,21 @@ function App() {
                 work, and building better tools.
               </p>
               <a className="button button-contact" href="mailto:vasukamani.ce@gmail.com">
-                <Mail size={17} aria-hidden="true" />
+                <Mail size={16} aria-hidden="true" />
                 Email me
               </a>
               <div className="contact-links">
                 <a href="https://vasuk.me" target="_blank" rel="noreferrer">
                   vasuk.me
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-                <a href="https://github.com/vasu-CE" target="_blank" rel="noreferrer">
-                  <Github size={16} aria-hidden="true" />
-                  GitHub
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/vasu-kamani-11a07b277/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Linkedin size={16} aria-hidden="true" />
-                  LinkedIn
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
+                {socialLinks.map(({ label, href, icon: Icon }) => (
+                  <a key={label} href={href} target="_blank" rel="noreferrer">
+                    <Icon size={15} aria-hidden="true" />
+                    {label}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                ))}
               </div>
             </div>
             <div className="contact-portrait">
@@ -393,7 +452,8 @@ function App() {
       <footer className="site-footer">
         <div className="footer-inner page-width">
           <a className="wordmark" href="#home">
-            Vasu Kamani<span aria-hidden="true">.</span>
+            <span className="wordmark-dot" aria-hidden="true" />
+            <span>vasu_kamani</span>
           </a>
           <p>Ahmedabad, Gujarat, India</p>
           <p>© {new Date().getFullYear()} Vasu Kamani</p>
