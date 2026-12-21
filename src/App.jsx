@@ -16,7 +16,7 @@ import Profile from "@/assets/Profile4.png";
 import resume from "../resume_vasu.pdf";
 
 const navigation = [
-  { label: "Work", href: "#projects", primary: true },
+  { label: "Work", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Background", href: "#background" },
   { label: "Contact", href: "#contact" },
@@ -54,13 +54,27 @@ const projects = [
     name: "CodePie",
     type: "Competitive programming platform",
     description:
-      "A contest platform for solo and team play, automated scoring, and real-time leaderboards. Used by CHARUSAT for practical exams and contests.",
+      "A campus contest platform that takes code from submission to isolated execution, live verdict, and current leaderboard.",
     highlights: [
-      "Stress-tested for 1,000+ concurrent submissions",
-      "Supported a 300+ participant Charusat Tech Fest event",
-      "Added contest and problem admin tools; scheduled leaderboards to reduce database load",
+      "Hosted contests with 500+ participants and handled 6,000+ code runs per hour.",
+      "Moved the API from Node.js, Express, and Prisma to Go with chi, pgx, and sqlc.",
+      "Ran hidden tests in an isolated Judge0 cluster and streamed verdicts back to students.",
+      "Shifted leaderboard work from callback recalculation to scheduled batches, then query-time ranking.",
+      "Load-tested the platform at 1,000 submissions per minute.",
     ],
-    stack: ["PostgreSQL", "Express.js", "React", "Node.js", "Judge0", "Docker"],
+    stack: [
+      "Go",
+      "chi",
+      "pgx",
+      "sqlc",
+      "PostgreSQL",
+      "Judge0",
+      "Server-Sent Events",
+      "React",
+      "Monaco",
+      "TypeScript",
+      "Docker",
+    ],
     url: "https://github.com/codepie-app",
   },
   {
@@ -88,6 +102,63 @@ const projects = [
     ],
     stack: ["React", "Node.js", "PostgreSQL", "Prisma", "Groq", "Docker"],
     url: "https://github.com/vasu-CE/StoryTeller_backend",
+  },
+];
+
+const codePieMetrics = [
+  { value: "500+", label: "contest participants" },
+  { value: "6,000+", label: "code runs per hour" },
+  { value: "1,000", label: "submissions per minute in load tests" },
+];
+
+const codePieFlows = [
+  {
+    name: "Submission",
+    context: "when a student submits",
+    steps: [
+      { type: "client", title: "Code editor", detail: "React · Monaco" },
+      { type: "service", title: "Submission API", detail: "Go · chi · 202" },
+      { type: "runner", title: "Judge0 cluster", detail: "isolated test run" },
+    ],
+  },
+  {
+    name: "Result",
+    context: "when judging completes",
+    steps: [
+      { type: "callback", title: "Verify token", detail: "signed callback" },
+      { type: "storage", title: "Save verdict", detail: "pgx · sqlc · PostgreSQL" },
+      { type: "client", title: "Live update", detail: "Server-Sent Events" },
+    ],
+  },
+  {
+    name: "Standings",
+    context: "when the leaderboard loads",
+    steps: [
+      { type: "client", title: "Request ranks", detail: "paginated standings" },
+      { type: "query", title: "Score submissions", detail: "best score · rank()" },
+      { type: "client", title: "Show standings", detail: "computed on read" },
+    ],
+  },
+];
+
+const codePieDecisions = [
+  {
+    version: "v1",
+    title: "Recalculate on every callback",
+    detail:
+      "Each new verdict triggered leaderboard work, so database load rose with contest traffic.",
+  },
+  {
+    version: "v2",
+    title: "Fold results in batches",
+    detail:
+      "Scheduled aggregation reduced callback work, with a short delay before standings updated.",
+  },
+  {
+    version: "v3",
+    title: "Derive ranks when requested",
+    detail:
+      "Store submissions only and calculate scores in one indexed query, avoiding stale rankings.",
   },
 ];
 
@@ -139,13 +210,66 @@ const socialLinks = [
   },
 ];
 
+const profileDetails = [
+  { label: "now", value: "Backend Developer at Medkart" },
+  { label: "focus", value: "Backend systems, APIs, and product workflows" },
+  { label: "study", value: "B.Tech Computer Engineering · CHARUSAT" },
+  { label: "based", value: "Ahmedabad, Gujarat, India" },
+];
+
+function HeroProfile() {
+  return (
+    <aside className="hero-profile" aria-label="Profile details">
+      <dl>
+        {profileDetails.map(({ label, value }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </aside>
+  );
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("light");
+  const [activeHref, setActiveHref] = useState("#projects");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
+
+  useEffect(() => {
+    const sections = [
+      document.querySelector("#home"),
+      ...navigation.map(({ href }) => document.querySelector(href)),
+    ].filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const activeSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (first, second) =>
+              first.boundingClientRect.top - second.boundingClientRect.top,
+          )[0];
+
+        if (activeSection) {
+          const activeDestination =
+            activeSection.target.id === "home"
+              ? "#projects"
+              : `#${activeSection.target.id}`;
+          setActiveHref(activeDestination);
+        }
+      },
+      { rootMargin: "-20% 0px -65% 0px" },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="site-header">
@@ -168,12 +292,17 @@ function Header() {
           >
             {navigation.map((item) => (
               <a
-                className={item.primary ? "is-primary-link" : undefined}
+                className={
+                  activeHref === item.href ? "is-active-link" : undefined
+                }
+                aria-current={
+                  activeHref === item.href ? "location" : undefined
+                }
                 href={item.href}
                 key={item.href}
                 onClick={() => setMenuOpen(false)}
               >
-                {item.primary && (
+                {activeHref === item.href && (
                   <span className="nav-chevron" aria-hidden="true">
                     ›
                   </span>
@@ -278,15 +407,175 @@ function App() {
               ))}
             </div>
           </div>
-          <p className="hero-aside">
-            <span className="status-dot" aria-hidden="true" />
-            <span>
-              Currently building UI-CMS at <strong>Medkart</strong>
-            </span>
-          </p>
+          <HeroProfile />
+        </section>
+
+        <section
+          className="content-section page-width project-section"
+          id="projects"
+        >
+          <div className="section-marker" aria-hidden="true">
+            <span>01</span>
+            <span className="section-marker-rule" />
+            <span>~/work</span>
+          </div>
+          {renderSectionHeading(
+            "Built and put to use",
+            "Selected work",
+            "A contest platform, secure file sharing, and tools for understanding code.",
+          )}
+
+          <article className="case-study" id="codepie">
+            <div className="case-study-intro">
+              <div className="case-study-title">
+                <p className="project-kind">
+                  A · Personal project · Competitive programming platform
+                </p>
+                <h3>CodePie</h3>
+                <p className="case-study-summary">{projects[0].description}</p>
+                <a
+                  className="text-link"
+                  href={projects[0].url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View on GitHub
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
+              <div className="case-study-problem">
+                <p className="case-label">The challenge</p>
+                <p>
+                  Contest traffic arrives in bursts. Submissions need isolated
+                  execution and quick verdicts, while standings stay correct as
+                  many results land at once.
+                </p>
+              </div>
+            </div>
+
+            <ul className="case-metrics" aria-label="CodePie at a glance">
+              {codePieMetrics.map(({ value, label }) => (
+                <li key={label}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+
+            <figure className="architecture-figure">
+              <figcaption className="architecture-caption">
+                <span>Fig. 1 · Submission and ranking flow</span>
+                <span>Current architecture</span>
+              </figcaption>
+              <div className="architecture-flows">
+                {codePieFlows.map((flow) => (
+                  <div className="flow-lane" key={flow.name}>
+                    <div className="flow-lane-heading">
+                      <h4>{flow.name}</h4>
+                      <p>{flow.context}</p>
+                    </div>
+                    <ol className="flow-steps">
+                      {flow.steps.map((step) => (
+                        <li className="flow-step" key={step.title}>
+                          <span>{step.type}</span>
+                          <strong>{step.title}</strong>
+                          <small>{step.detail}</small>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+              <p className="architecture-note">
+                Rankings are derived from submissions, using each team’s best
+                score per problem.
+              </p>
+            </figure>
+
+            <div className="case-study-details">
+              <div className="case-contributions">
+                <h4>What I built</h4>
+                <ul>
+                  {projects[0].highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="case-stack">
+                <h4>Stack</h4>
+                <ul className="technology-list" aria-label="CodePie technologies">
+                  {projects[0].stack.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <details className="decision-log" open>
+              <summary>
+                <span>Decision log · leaderboard</span>
+                <span>Three approaches over time</span>
+              </summary>
+              <div className="decision-versions">
+                {codePieDecisions.map((decision) => (
+                  <article key={decision.version}>
+                    <p>{decision.version}</p>
+                    <h5>{decision.title}</h5>
+                    <p>{decision.detail}</p>
+                  </article>
+                ))}
+              </div>
+            </details>
+          </article>
+
+          <div className="other-projects">
+            <h3 className="subsection-title">More projects</h3>
+            <div className="project-list">
+              {projects.slice(1).map((project) => (
+                <article className="project-row" key={project.name}>
+                  <div className="project-title">
+                    <p className="project-kind">{project.type}</p>
+                    <h3>{project.name}</h3>
+                    <a
+                      className="text-link"
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View on GitHub
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  </div>
+                  <div className="project-copy">
+                    <p className="project-description">
+                      {project.description}
+                    </p>
+                    <ul className="detail-list project-highlights">
+                      {project.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                    <ul
+                      className="technology-list"
+                      aria-label="Technologies used"
+                    >
+                      {project.stack.map((technology) => (
+                        <li key={technology}>{technology}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="content-section page-width" id="experience">
+          <div className="section-marker" aria-hidden="true">
+            <span>02</span>
+            <span className="section-marker-rule" />
+            <span>~/experience</span>
+          </div>
           {renderSectionHeading("Where I’ve made a difference", "Experience")}
           <div className="experience-list">
             {experience.map((job) => (
@@ -314,50 +603,15 @@ function App() {
           </div>
         </section>
 
-        <section className="content-section page-width" id="projects">
-          {renderSectionHeading(
-            "Built and put to use",
-            "Selected projects",
-            "Products shaped around real people, real workflows, and real constraints.",
-          )}
-          <div className="project-list">
-            {projects.map((project) => (
-              <article className="project-row" key={project.name}>
-                <div className="project-title">
-                  <p className="project-kind">{project.type}</p>
-                  <h3>{project.name}</h3>
-                  <a
-                    className="text-link"
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View on GitHub
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
-                </div>
-                <div className="project-copy">
-                  <p className="project-description">{project.description}</p>
-                  <ul className="detail-list project-highlights">
-                    {project.highlights.map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
-                    ))}
-                  </ul>
-                  <ul className="technology-list" aria-label="Technologies used">
-                    {project.stack.map((technology) => (
-                      <li key={technology}>{technology}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section
           className="content-section page-width background-section"
           id="background"
         >
+          <div className="section-marker" aria-hidden="true">
+            <span>03</span>
+            <span className="section-marker-rule" />
+            <span>~/background</span>
+          </div>
           {renderSectionHeading("The foundations", "Background")}
 
           <div className="background-grid">
@@ -418,6 +672,11 @@ function App() {
 
         <section className="contact-section" id="contact">
           <div className="contact-inner page-width">
+            <div className="section-marker contact-marker" aria-hidden="true">
+              <span>04</span>
+              <span className="section-marker-rule" />
+              <span>~/contact</span>
+            </div>
             <div className="contact-copy">
               <p className="section-kicker">Have a good problem to solve?</p>
               <h2>Let’s make something useful.</h2>

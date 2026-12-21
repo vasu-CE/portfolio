@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -19,11 +19,11 @@
   --contact-ink: #f7f7f5;
   --contact-muted: #b8b8b0;
   --contact-accent: #85c470;
-  --display-font: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  --serif-font: "Newsreader", Georgia, serif;
+  --display-font: "Instrument Sans", "Segoe UI", sans-serif;
+  --body-font: "Instrument Sans", "Segoe UI", sans-serif;
   --mono-font: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  font-family: var(--serif-font);
+  font-family: var(--body-font);
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
@@ -55,17 +55,17 @@
 }
 
 html {
-  min-width: 320px;
+  min-width: 280px;
   scroll-behavior: smooth;
 }
 
 body {
-  min-width: 320px;
+  min-width: 280px;
   min-height: 100vh;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif-font);
+  font-family: var(--body-font);
   transition: background-color 180ms ease, color 180ms ease;
 }
 
