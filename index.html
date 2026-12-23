@@ -1,14 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vasu Kamani, backend developer in Ahmedabad</title>
     <meta
       name="description"
-      content="Vasu Kamani is a backend developer in Ahmedabad building practical platforms, product systems, and tools for real-world workflows."
+      content="Vasu Kamani is a backend developer at Medkart in Ahmedabad and one of the three people behind CodePie, the contest platform CHARUSAT uses for practical exams."
     />
-    <meta name="theme-color" content="#f7f7f5" />
-    <title>Vasu Kamani — Backend Developer</title>
+    <link rel="canonical" href="https://www.vasuk.me/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b1238" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.vasuk.me/" />
+    <meta property="og:title" content="Vasu Kamani, backend developer" />
+    <meta property="og:description" content="Software that holds up beyond the demo." />
+    <meta property="og:image" content="https://www.vasuk.me/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Software that holds up beyond the demo. Vasu Kamani, backend developer." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vasu Kamani",
+        "url": "https://www.vasuk.me/",
+        "jobTitle": "Backend Developer",
+        "worksFor": { "@type": "Organization", "name": "Medkart" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressCountry": "IN" },
+        "sameAs": [
+          "https://github.com/vasu-CE",
+          "https://www.linkedin.com/in/vasu-kamani-11a07b277/",
+          "https://leetcode.com/u/vasu_kamani/"
+        ]
+      }
+    </script>
+    <script>
+      // Before first paint: pick day or night (saved choice, then the device),
+      // and show the intro once per visit unless motion is unwelcome.
+      (function () {
+        var root = document.documentElement;
+        var theme, motion, seen;
+        try {
+          theme = localStorage.getItem("theme");
+          motion = localStorage.getItem("motion");
+          seen = sessionStorage.getItem("intro");
+        } catch (e) {}
+        root.dataset.theme =
+          theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        // A mouse gets the page's own scroll handle; touch keeps the native one.
+        if (matchMedia("(pointer: fine)").matches) root.dataset.scroller = "on";
+        var calm = motion ? motion === "off" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+        root.dataset.motion = calm ? "off" : "on";
+        if (!calm && !seen && !location.hash) root.dataset.intro = "on";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

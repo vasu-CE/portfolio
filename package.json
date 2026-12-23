@@ -5,17 +5,22 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/site/site.test.js",
+    "icons": "node scripts/icons.js"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/jersey-15": "^5.3.1",
     "@radix-ui/react-separator": "^1.1.1",
     "@radix-ui/react-slot": "^1.1.1",
     "@radix-ui/react-tooltip": "^1.1.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.0.6",
+    "gsap": "^3.15.1",
     "locomotive-scroll": "^4.1.4",
     "lucide-react": "^0.474.0",
     "next-images": "^1.8.5",

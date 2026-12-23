@@ -1,86 +1,125 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Registered so the whole palette can ease between night and day. */
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #eef2ff; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #b1bdea; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: #101842; }
+@property --edge { syntax: "<color>"; inherits: true; initial-value: #4a63c0; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #2b3873; }
+@property --empty { syntax: "<color>"; inherits: true; initial-value: #202c63; }
+@property --accepted { syntax: "<color>"; inherits: true; initial-value: #3fd58a; }
+@property --on-accepted { syntax: "<color>"; inherits: true; initial-value: #04231a; }
+@property --wrong { syntax: "<color>"; inherits: true; initial-value: #ff9a8d; }
+@property --mine { syntax: "<color>"; inherits: true; initial-value: #1c3a5c; }
+@property --key { syntax: "<color>"; inherits: true; initial-value: #ffd36b; }
+@property --on-key { syntax: "<color>"; inherits: true; initial-value: #231a05; }
 
 :root {
-  --paper: #f7f7f5;
-  --paper-translucent: rgb(247 247 245 / 94%);
-  --surface: #efefe9;
-  --ink: #141413;
-  --muted: #52524e;
-  --subtle: #767670;
-  --line: #e2e2dc;
-  --line-strong: #c8c8c0;
-  --green: #3f7d2c;
-  --green-dark: #2f6120;
-  --contact-bg: #141413;
-  --contact-ink: #f7f7f5;
-  --contact-muted: #b8b8b0;
-  --contact-accent: #85c470;
-  --display-font: "Instrument Sans", "Segoe UI", sans-serif;
-  --body-font: "Instrument Sans", "Segoe UI", sans-serif;
-  --mono-font: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --ink: #eef2ff;
+  --muted: #b1bdea;
+  --panel: #101842;
+  --edge: #4a63c0;
+  --line: #2b3873;
+  --empty: #202c63;
+  --accepted: #3fd58a;
+  --on-accepted: #04231a;
+  --wrong: #ff9a8d;
+  --mine: #1c3a5c;
+  --key: #ffd36b;
+  --on-key: #231a05;
+  --night: #050a26;
+  --pixel: "Jersey 15", "Archivo Variable", sans-serif;
 
-  font-family: var(--body-font);
+  color-scheme: dark;
+  font-family: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.55;
   color: var(--ink);
-  background: var(--paper);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-weight: 400;
+  background: #10206a;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-:root[data-theme="dark"] {
-  --paper: #111110;
-  --paper-translucent: rgb(17 17 16 / 92%);
-  --surface: #1a1a18;
-  --ink: #ededeb;
-  --muted: #a6a69e;
-  --subtle: #7d7d76;
-  --line: #272724;
-  --line-strong: #3e3e39;
-  --green: #7cb868;
-  --green-dark: #94ce80;
-  --contact-bg: #181816;
-  --contact-ink: #ededeb;
-  --contact-muted: #a6a69e;
-  --contact-accent: #7cb868;
+:root[data-theme="light"] {
+  --ink: #131c47;
+  --muted: #47548a;
+  --panel: #f7faff;
+  --edge: #22357f;
+  --line: #c9d4f0;
+  --empty: #dfe7f8;
+  --accepted: #0f7a47;
+  --on-accepted: #ffffff;
+  --wrong: #b52e20;
+  --mine: #d8f0e2;
+  --key: #22357f;
+  --on-key: #ffffff;
+
+  color-scheme: light;
 }
 
-* {
+/* Turns over midway through the sunrise in world.js. */
+:root[data-motion="on"] {
+  transition:
+    --ink 0.9s 0.35s, --muted 0.9s 0.35s, --panel 0.9s 0.35s, --edge 0.9s 0.35s, --line 0.9s 0.35s, --empty 0.9s 0.35s,
+    --accepted 0.9s 0.35s, --on-accepted 0.9s 0.35s, --wrong 0.9s 0.35s, --mine 0.9s 0.35s, --key 0.9s 0.35s, --on-key 0.9s 0.35s;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  min-width: 280px;
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
-body {
-  min-width: 280px;
-  min-height: 100vh;
+body,
+h1, h2, h3, h4, h5,
+p, ul, ol, dl, dd {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--body-font);
-  transition: background-color 180ms ease, color 180ms ease;
+  padding: 0;
 }
 
-button,
+ul, ol {
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
 a {
-  -webkit-tap-highlight-color: transparent;
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 3px;
+:focus-visible {
+  outline: 4px solid var(--key);
+  outline-offset: 4px;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--green) 22%, transparent);
-  color: var(--ink);
+  background: #ffd36b;
+  color: #231a05;
+}
+
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
 }

@@ -1,11 +1,17 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { BrowserRouter } from 'react-router-dom'
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import "@fontsource-variable/archivo/wght.css";
+import "@fontsource/jersey-15/400.css";
+import "./index.css";
+import App from "./App.jsx";
 
-createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
+const root = document.getElementById("root");
+const app = (
+  <StrictMode>
     <App />
-  </BrowserRouter>,
-)
+  </StrictMode>
+);
+
+// Production HTML is prerendered (scripts/prerender.js); dev starts empty.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);
