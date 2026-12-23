@@ -12,7 +12,6 @@ import {
   X,
 } from "lucide-react";
 import "./App.css";
-import Profile from "@/assets/Profile4.png";
 import resume from "../resume_vasu.pdf";
 
 const navigation = [
@@ -64,9 +63,6 @@ const projects = [
     ],
     stack: [
       "Go",
-      "chi",
-      "pgx",
-      "sqlc",
       "PostgreSQL",
       "Judge0",
       "Server-Sent Events",
@@ -109,36 +105,6 @@ const codePieMetrics = [
   { value: "500+", label: "contest participants" },
   { value: "6,000+", label: "code runs per hour" },
   { value: "1,000", label: "submissions per minute in load tests" },
-];
-
-const codePieFlows = [
-  {
-    name: "Submission",
-    context: "when a student submits",
-    steps: [
-      { type: "client", title: "Code editor", detail: "React · Monaco" },
-      { type: "service", title: "Submission API", detail: "Go · chi · 202" },
-      { type: "runner", title: "Judge0 cluster", detail: "isolated test run" },
-    ],
-  },
-  {
-    name: "Result",
-    context: "when judging completes",
-    steps: [
-      { type: "callback", title: "Verify token", detail: "signed callback" },
-      { type: "storage", title: "Save verdict", detail: "pgx · sqlc · PostgreSQL" },
-      { type: "client", title: "Live update", detail: "Server-Sent Events" },
-    ],
-  },
-  {
-    name: "Standings",
-    context: "when the leaderboard loads",
-    steps: [
-      { type: "client", title: "Request ranks", detail: "paginated standings" },
-      { type: "query", title: "Score submissions", detail: "best score · rank()" },
-      { type: "client", title: "Show standings", detail: "computed on read" },
-    ],
-  },
 ];
 
 const codePieDecisions = [
@@ -462,36 +428,6 @@ function App() {
               ))}
             </ul>
 
-            <figure className="architecture-figure">
-              <figcaption className="architecture-caption">
-                <span>Fig. 1 · Submission and ranking flow</span>
-                <span>Current architecture</span>
-              </figcaption>
-              <div className="architecture-flows">
-                {codePieFlows.map((flow) => (
-                  <div className="flow-lane" key={flow.name}>
-                    <div className="flow-lane-heading">
-                      <h4>{flow.name}</h4>
-                      <p>{flow.context}</p>
-                    </div>
-                    <ol className="flow-steps">
-                      {flow.steps.map((step) => (
-                        <li className="flow-step" key={step.title}>
-                          <span>{step.type}</span>
-                          <strong>{step.title}</strong>
-                          <small>{step.detail}</small>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                ))}
-              </div>
-              <p className="architecture-note">
-                Rankings are derived from submissions, using each team’s best
-                score per problem.
-              </p>
-            </figure>
-
             <div className="case-study-details">
               <div className="case-contributions">
                 <h4>What I built</h4>
@@ -701,9 +637,6 @@ function App() {
                   </a>
                 ))}
               </div>
-            </div>
-            <div className="contact-portrait">
-              <img src={Profile} alt="Vasu Kamani" loading="lazy" />
             </div>
           </div>
         </section>
